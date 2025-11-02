@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emotion Detector</title>
+</head>
+<body>
+
+  <h1>😊Facial Emotion Detector</h1>
+  <p>Please enter your details and upload a clear photo of your face. The system will check your expression and show your emotion.</p>
+
+  <form method="POST" action="/" enctype="multipart/form-data">
+    <label for="fullname">Full Name:</label><br>
+    <input type="text" id="fullname" name="fullname" placeholder="Enter your name" required><br><br>
+
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required><br><br>
+
+    <label for="file">Upload Image:</label><br>
+    <input type="file" id="file" name="file" accept="image/*" required><br><br>
+
+    <button type="submit">Analyze Emotion</button>
+  </form>
+
+  {% if prediction %}
+    <hr>
+    <h2>Result</h2>
+    <p><strong>Detected Emotion:</strong> {{ prediction }}</p>
+    <p>{{ response_message }}</p>
+
+    {% if image_path %}
+      <p><strong>Preview:</strong></p>
+      <img src="{{ image_path }}" alt="User photo" style="max-width:300px; height:auto; border:1px solid #888; padding:4px;">
+    {% endif %}
+  {% endif %}
+
+  {% if error %}
+    <p style="color:red;"><strong>Error:</strong> {{ error }}</p>
+  {% endif %}
+
+  <hr>
+  <footer>
+    <p style="font-size: 0.9em;">Project by FACE_DETECTION Team</p>
+  </footer>
+
+</body>
+</html>
